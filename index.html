@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<!-- A-Frame Library -->
+<script src="https://aframe.io/releases/1.4.2/aframe.min.js"></script>
+
+<title>Markerless AR Furniture with Buy Button</title>
+
+<script>
+
+// control placement
+let placed = false;
+
+
+// Place object on screen tap
+AFRAME.registerComponent("place-object", {
+
+init: function () {
+
+const scene = this.el.sceneEl;
+
+scene.addEventListener("click", () => {
+
+if (placed) return;
+
+const reticle = document.querySelector("#reticle");
+
+const box = document.querySelector("#box");
+
+const position = reticle.getAttribute("position");
+
+box.setAttribute("position", position);
+
+box.setAttribute("visible", true);
+
+placed = true;
+
+});
+
+}
+
+});
+
+
+// Buy button click function
+AFRAME.registerComponent("buy-button", {
+
+init: function () {
+
+this.el.addEventListener("click", function () {
+
+alert("Thank you for your interest! Furniture added to cart.");
+
+});
+
+}
+
+});
+
+</script>
+
+</head>
+
+
+<body>
+
+
+<a-scene
+
+webxr="requiredFeatures: hit-test, local-floor"
+
+vr-mode-ui="enabled: false"
+
+renderer="colorManagement: true; physicallyCorrectLights"
+
+place-object>
+
+
+
+<!-- Camera -->
+
+<a-camera position="0 1.6 0"></a-camera>
+
+
+
+<!-- Green placement reticle -->
+
+<a-ring
+
+id="reticle"
+
+position="0 0 -2"
+
+rotation="-90 0 0"
+
+radius-inner="0.05"
+
+radius-outer="0.07"
+
+color="green">
+
+</a-ring>
+
+
+
+<!-- Furniture Group -->
+
+<a-entity id="box" visible="false">
+
+
+<!-- Furniture Model -->
+
+<a-gltf-model
+
+src="Couch Large.glb"
+
+scale="0.5 0.5 0.5">
+
+</a-gltf-model>
+
+
+
+<!-- Main Text -->
+
+<a-text
+
+value="Homemade Furniture"
+
+position="0 1.3 0"
+
+align="center"
+
+color="yellow"
+
+width="4">
+
+</a-text>
+
+
+
+<!-- Price Text -->
+
+<a-text
+
+value="Price : Rs. 15,000"
+
+position="0 1.0 0"
+
+align="center"
+
+color="white"
+
+width="4">
+
+</a-text>
+
+
+
+<!-- BUY Button Group -->
+
+<a-entity position="0 0.6 0">
+
+
+<!-- Button Background -->
+
+<a-plane
+
+width="1.6"
+
+height="0.5"
+
+color="green"
+
+buy-button>
+
+</a-plane>
+
+
+
+<!-- Button Text -->
+
+<a-text
+
+value="TO BUY"
+
+align="center"
+
+color="black"
+
+width="4"
+
+position="0 0 0.01">
+
+</a-text>
+
+
+</a-entity>
+
+
+
+</a-entity>
+
+
+
+</a-scene>
+
+
+</body>
+</html>
